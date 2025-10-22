@@ -1,23 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import "./App.css";
+import ChatHeader from "./components/ChatHeader";
+import InputBar from "./components/InputBar";
+import MessageList from "./components/MessageList";
 
 function App() {
+  const [messages, setMessages] = useState([]);
+
+  const handleSendMessage = (message) => {
+    setMessages([...messages, message]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div id="box-chat">
+      <ChatHeader />
+      <MessageList messages={messages} />
+      <InputBar onSendMessage={handleSendMessage} />
     </div>
   );
 }
