@@ -1,12 +1,11 @@
 import React from "react";
 
-function InputBar({ onSendMessage }) {
-  const [input, setInput] = React.useState("");
-
+function InputBar({ onSendMessage, input, setInput }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (input.trim()) {
       onSendMessage(input);
+      // Clear the input state managed by the parent
       setInput("");
     }
   };
