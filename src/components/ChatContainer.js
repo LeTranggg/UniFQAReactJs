@@ -1,16 +1,13 @@
 import React, { useState } from "react";
-import faqsData from "../assets/faqs.json";
-import useFAQFilter from "../hooks/useFAQFilter";
+import { faqService } from "../services/faqService";
 import ChatPresenter from "./ChatPresenter";
 
 function ChatContainer() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
 
-  // logic: lọc FAQ theo input
-  const filteredFaqs = useFAQFilter(faqsData, input);
+  const filteredFaqs = faqService.searchFAQs(input);
 
-  // logic: xử lý gửi tin nhắn
   const handleSendMessage = (message) => {
     setMessages((prev) => [...prev, message]);
   };
